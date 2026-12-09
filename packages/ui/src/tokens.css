@@ -1,0 +1,175 @@
+/* Entrega Express – tokens visuais compartilhados pelos PWAs (cliente e painel). */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap');
+
+:root {
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --ink: #16181d;
+  --muted: #5c6370;
+  --line: #d7dbe2;
+  --field: #f5f6f8;
+  --step-dim: #9aa1ad;
+
+  --vest: #ffc21a; /* amarelo do colete: cor da marca */
+  --vest-ink: #16181d;
+  --road: #2b2f38;
+  --pix: #2bae9f;
+  --link: #1d7fd6;
+  --pin-b: #e2462f;
+
+  --ok: #1f8a4c;
+  --ok-bg: #e3f4ea;
+  --warn: #9a6a00;
+  --warn-bg: #fff3d1;
+  --bad: #c2341f;
+  --bad-bg: #fbe6e2;
+  --info: #1d6fc2;
+  --info-bg: #e4effb;
+  --off: #6d7480;
+  --off-bg: #eceef1;
+
+  --radius: 12px;
+  --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #121419;
+    --surface: #1c1f26;
+    --ink: #eceef2;
+    --muted: #a3aab6;
+    --line: #30353f;
+    --field: #262a33;
+    --step-dim: #6d7480;
+    --road: #0b0d11;
+    --ok: #5bc98a;
+    --ok-bg: #163223;
+    --warn: #f2c14e;
+    --warn-bg: #3a2f12;
+    --bad: #f07a66;
+    --bad-bg: #3d1c17;
+    --info: #7ab3f0;
+    --info-bg: #172c44;
+    --off: #a3aab6;
+    --off-bg: #262a33;
+    --link: #6fb2f0;
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--vest);
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Marca */
+.ee-mark {
+  background: var(--vest);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.ee-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.ee-logo-name {
+  display: block;
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.ee-logo-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Status */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.tone-ok { color: var(--ok); background: var(--ok-bg); }
+.tone-warn { color: var(--warn); background: var(--warn-bg); }
+.tone-bad { color: var(--bad); background: var(--bad-bg); }
+.tone-info { color: var(--info); background: var(--info-bg); }
+.tone-off { color: var(--off); background: var(--off-bg); }
+
+/* Pinos A/B */
+.pin {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  flex: none;
+}
+.pin.a { background: var(--ink); color: var(--bg); }
+.pin.b { background: var(--pin-b); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@ee/admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PWA do administrador: acompanhamento dos pedidos em tempo real e tabela de taxas.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@ee/shared": "*",
+    "@ee/ui": "*",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.1.0",
+    "vite-plugin-pwa": "^1.0.0"
+  }
+}

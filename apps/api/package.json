@@ -1,0 +1,25 @@
+{
+  "name": "@ee/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "API da Entrega Express: recebe o WhatsApp, calcula preço, cobra no Pix, cria a entrega no Foody e transmite status em tempo real.",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsup",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@ee/shared": "*",
+    "@fastify/cors": "^11.0.0",
+    "fastify": "^5.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "pino-pretty": "^13.0.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.0"
+  }
+}

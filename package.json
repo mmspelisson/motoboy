@@ -1,0 +1,26 @@
+{
+  "name": "entrega-express",
+  "private": true,
+  "type": "module",
+  "description": "Pedido de motoboy pelo WhatsApp: PWA do cliente, painel do administrador e API de integração (Pix + Foody Delivery).",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,cliente,admin -c yellow,cyan,magenta \"npm run dev -w @ee/api\" \"npm run dev -w @ee/cliente\" \"npm run dev -w @ee/admin\"",
+    "dev:api": "npm run dev -w @ee/api",
+    "dev:cliente": "npm run dev -w @ee/cliente",
+    "dev:admin": "npm run dev -w @ee/admin",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
