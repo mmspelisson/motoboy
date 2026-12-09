@@ -66,7 +66,7 @@ apps/
   api/src/
     config.ts                 variáveis de ambiente validadas (falha ao subir se faltar segredo em produção)
     app.ts                    composition root: escolhe implementações e registra rotas
-    server.ts                 inicialização, seed de demonstração, varredura de Pix vencido
+    server.ts                 inicialização, varredura de Pix vencido
     domain/order-service.ts   todas as regras do ciclo de vida
     domain/views.ts           o que o cliente pode ver do pedido
     repositories/             persistência (interface + implementação em memória)

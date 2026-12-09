@@ -22,7 +22,6 @@ const schema = z.object({
   TOKEN_SECRET: z.string().min(16).default(DEV_SECRET),
   ADMIN_ACCESS_KEY: z.string().min(8).default(DEV_ADMIN_KEY),
   INTEGRATIONS: z.enum(['mock', 'live']).default('mock'),
-  SEED_DEMO: z.enum(['true', 'false']).default('true').transform((v) => v === 'true'),
   PIX_EXPIRES_SECONDS: z.coerce.number().int().min(60).default(600),
   WHATSAPP_VERIFY_TOKEN: z.string().optional(),
 });
@@ -45,7 +44,6 @@ export const config = {
   tokenSecret: env.TOKEN_SECRET,
   adminAccessKey: env.ADMIN_ACCESS_KEY,
   integrations: env.INTEGRATIONS,
-  seedDemo: env.SEED_DEMO && env.INTEGRATIONS === 'mock',
   pixExpiresSeconds: env.PIX_EXPIRES_SECONDS,
   whatsappVerifyToken: env.WHATSAPP_VERIFY_TOKEN,
   /** Validade do link enviado pelo WhatsApp. */

@@ -1,10 +1,7 @@
 import { buildApp } from './app';
 import { config } from './config';
-import { seedDemo } from './seed';
 
 const { app, ctx } = await buildApp();
-
-if (config.seedDemo) await seedDemo(ctx.orders);
 
 // Marca Pix vencidos a cada 30 s.
 const sweeper = setInterval(() => void ctx.service.expireOverduePix().catch((e) => app.log.error(e)), 30_000);
